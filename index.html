@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>リバーシ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <h1>リバーシ</h1>
+
+    <div id="scoreboard">
+      <div class="score-box" id="black-score-box">
+        <span class="stone black"></span>
+        <span class="player-label">黒</span>
+        <span class="score" id="black-score">2</span>
+      </div>
+      <div id="turn-indicator">黒のターン</div>
+      <div class="score-box" id="white-score-box">
+        <span class="stone white"></span>
+        <span class="player-label">白</span>
+        <span class="score" id="white-score">2</span>
+      </div>
+    </div>
+
+    <div id="board"></div>
+
+    <div id="message" class="hidden"></div>
+
+    <button id="restart-btn">リスタート</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
