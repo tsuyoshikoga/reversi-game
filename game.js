@@ -10,6 +10,7 @@ const DIRECTIONS = [
 let board = [];
 let currentPlayer = BLACK;
 let gameOver = false;
+let animating = false;
 
 function initBoard() {
   board = Array.from({ length: 8 }, () => Array(8).fill(EMPTY));
@@ -58,16 +59,36 @@ function getValidMoves(player) {
 }
 
 function placeStone(r, c) {
-  if (gameOver) return;
+  if (gameOver || animating) return;
   const flips = getFlips(r, c, currentPlayer);
   if (flips.length === 0) return;
 
+  animating = true;
+
+  // Place the new stone immediately
   board[r][c] = currentPlayer;
+  render();
+
+  // Start flip animation on each flipped stone
+  const boardEl = document.getElementById('board');
+  const targetClass = currentPlayer === BLACK ? 'flipping-to-black' : 'flipping-to-white';
   for (const [fr, fc] of flips) {
-    board[fr][fc] = currentPlayer;
+    const stoneEl = boardEl.children[fr * 8 + fc].querySelector('.stone');
+    if (stoneEl) stoneEl.classList.add(targetClass);
   }
 
-  nextTurn();
+  // At midpoint: update model so stone class matches new color
+  setTimeout(() => {
+    for (const [fr, fc] of flips) {
+      board[fr][fc] = currentPlayer;
+    }
+  }, 500);
+
+  // After animation: clean up and advance turn
+  setTimeout(() => {
+    animating = false;
+    nextTurn();
+  }, 1000);
 }
 
 function nextTurn() {
